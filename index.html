@@ -2,8 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="1; url=https://henrikbengtsson.github.io/futureverse-tutorial-kp2026/">
   <title>Futureverse Right Here, Right Now!</title>
+  <script>
+    (function() {
+      // The URL is base64 encoded, so that it does not appear in plain
+      // text in the page source. It is only decoded when it is time.
+      var url64 = "aHR0cHM6Ly9oZW5yaWtiZW5ndHNzb24uZ2l0aHViLmlvL3RhbGstY29tcHV0ZTIwMjYtZnV0dXJpemUv";
+      var from = Date.parse("2026-11-25T10:00+01:00");
+      if (isNaN(from)) from = 0;
+
+      var reveal = function() {
+        var url = atob(url64);
+        var a = document.getElementById("link");
+        a.href = url;
+        a.textContent = url;
+        document.getElementById("manual").hidden = false;
+        setTimeout(function() { window.location.replace(url); }, 1000);
+      };
+
+      var check = function() {
+        var delay = from - Date.now();
+        if (delay <= 0) {
+          reveal();
+        } else {
+          // Re-check at most every 15 seconds; setTimeout() cannot handle
+          // delays longer than ~24.8 days, and laptops may go to sleep
+          setTimeout(check, Math.min(delay, 15 * 1000));
+        }
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", check);
+      } else {
+        check();
+      }
+    })();
+  </script>
 </head>
 <body>
 <h1>Futureverse Right Here, Right Now!</h1>
@@ -12,11 +46,16 @@
 
   This page will redirect to my next presentation or tutorial when the
   time comes.
-  
+
 </p>
-<p>    
-  If you are not redirected automatically, go to <a href="https://henrikbengtsson.github.io/futureverse-tutorial-kp2026/">https://henrikbengtsson.github.io/futureverse-tutorial-kp2026/</a>.
-</p>    
+<p id="manual" hidden>
+  If you are not redirected automatically, go to <a id="link" href="#"></a>.
+</p>
+<noscript>
+<p>
+  This page requires JavaScript to redirect.
+</p>
+</noscript>
 <p>
 Stay tuned!
 </p>
